@@ -1,1 +1,2 @@
-/* /index.html 200
+# Cloudflare Pages serves /index.html automatically for unmatched SPA routes when no 404.html is present.
+# Do not add "/* /index.html 200" here because Cloudflare flags it as an infinite loop.
