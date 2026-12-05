@@ -1,7 +1,7 @@
 import {useState} from 'react';
 import {Check, Copy, ShieldCheck, Smartphone} from 'lucide-react';
 import {INSTALL_STEPS} from '../data/siteContent';
-import {isApkDownloadConfigured, RELEASE_CONFIG} from '../config/release';
+import {RELEASE_CONFIG} from '../config/release';
 
 interface InstallGuideSectionProps {
   downloadTriggered: boolean;
@@ -31,15 +31,15 @@ export function InstallGuideSection({downloadTriggered}: InstallGuideSectionProp
   };
 
   return (
-    <section id="install" className="border-t border-slate-200 bg-white py-16 sm:py-20">
+    <section id="install" className="border-t border-[#222222] bg-[#0A0A0A] py-16 sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-5">
-            <p className="text-sm font-medium text-emerald-700">Installation Guide</p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl text-balance">
+            <p className="text-sm font-medium text-[#A3A3A3] tracking-wide">Installation Guide</p>
+            <h2 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl text-balance">
               How to install W Chatting on Android
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-slate-600">
+            <p className="mt-3 text-base leading-relaxed text-[#A3A3A3]">
               Installing the official APK takes under a minute. Tap each step below as you complete
               it on your Android phone or tablet.
             </p>
@@ -47,68 +47,62 @@ export function InstallGuideSection({downloadTriggered}: InstallGuideSectionProp
             {downloadTriggered && (
               <div
                 role="status"
-                className="mt-6 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 text-sm text-slate-800"
+                className="mt-6 rounded-2xl border border-[#333333] bg-[#141414] p-4 text-sm text-white"
               >
                 <div className="flex items-start gap-3">
-                  <Smartphone className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" aria-hidden="true" />
+                  <Smartphone className="mt-0.5 h-5 w-5 shrink-0 text-white" aria-hidden="true" />
                   <div>
-                    <p className="font-semibold text-slate-900">
-                      {isApkDownloadConfigured
-                        ? `Download started for ${RELEASE_CONFIG.apkFileName}`
-                        : 'Installation guide active (APK URL placeholder mode)'}
+                    <p className="font-semibold text-white">
+                      Download started for {RELEASE_CONFIG.apkFileName} (v{RELEASE_CONFIG.appVersion})
                     </p>
-                    <p className="mt-1 leading-relaxed text-slate-600">
-                      {isApkDownloadConfigured
-                        ? 'Check your browser Downloads notification and follow Steps 1–4 on the right.'
-                        : 'Once you configure your official APK download link, tapping Download for Android will start the file download and bring users straight to these 4 steps.'}
+                    <p className="mt-1 leading-relaxed text-[#A3A3A3]">
+                      Check your browser Downloads notification and follow Steps 1–4 on the right.
                     </p>
                   </div>
                 </div>
               </div>
             )}
 
-            <div className="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-5">
-              <div className="flex items-center gap-2.5 text-sm font-semibold text-slate-900">
-                <ShieldCheck className="h-4 w-4 text-emerald-700" aria-hidden="true" />
+            <div className="mt-6 rounded-2xl border border-[#222222] bg-black p-5">
+              <div className="flex items-center gap-2.5 text-sm font-semibold text-white">
+                <ShieldCheck className="h-4 w-4 text-white" aria-hidden="true" />
                 <span>Release Package Details</span>
               </div>
 
               <dl className="mt-4 space-y-3 text-sm">
-                <div className="flex items-baseline justify-between gap-4 border-b border-slate-200/80 pb-2.5">
-                  <dt className="text-slate-500">App Version</dt>
-                  <dd className="font-mono font-medium text-slate-900 tabular-nums">
+                <div className="flex items-baseline justify-between gap-4 border-b border-[#222222] pb-2.5">
+                  <dt className="text-[#A3A3A3]">App Version</dt>
+                  <dd className="font-mono font-medium text-white tabular-nums">
                     v{RELEASE_CONFIG.appVersion}
                   </dd>
                 </div>
-                <div className="flex items-baseline justify-between gap-4 border-b border-slate-200/80 pb-2.5">
-                  <dt className="text-slate-500">APK File Size</dt>
-                  <dd className="font-mono font-medium text-slate-900 tabular-nums">
-                    {RELEASE_CONFIG.apkFileSize || 'Pending APK configuration'}
+                <div className="flex items-baseline justify-between gap-4 border-b border-[#222222] pb-2.5">
+                  <dt className="text-[#A3A3A3]">APK File Size</dt>
+                  <dd className="font-mono font-medium text-white tabular-nums">
+                    {RELEASE_CONFIG.apkFileSize}
                   </dd>
                 </div>
-                <div className="flex items-baseline justify-between gap-4 border-b border-slate-200/80 pb-2.5">
-                  <dt className="text-slate-500">Minimum Android</dt>
-                  <dd className="font-mono font-medium text-slate-900 tabular-nums">
+                <div className="flex items-baseline justify-between gap-4 border-b border-[#222222] pb-2.5">
+                  <dt className="text-[#A3A3A3]">Minimum Android</dt>
+                  <dd className="font-mono font-medium text-white tabular-nums">
                     {RELEASE_CONFIG.minAndroid}
                   </dd>
                 </div>
-                <div className="flex items-baseline justify-between gap-4 border-b border-slate-200/80 pb-2.5">
-                  <dt className="text-slate-500">Release Date</dt>
-                  <dd className="text-right font-medium text-slate-900">
+                <div className="flex items-baseline justify-between gap-4 border-b border-[#222222] pb-2.5">
+                  <dt className="text-[#A3A3A3]">Release Date</dt>
+                  <dd className="text-right font-medium text-white">
                     {RELEASE_CONFIG.releaseDate}
                   </dd>
                 </div>
                 <div className="pt-0.5">
-                  <dt className="text-slate-500">SHA-256 Checksum</dt>
-                  <dd className="mt-1.5 flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 font-mono text-xs text-slate-700">
-                    <span className="truncate">
-                      {RELEASE_CONFIG.sha256Checksum || 'Available when official APK is published'}
-                    </span>
+                  <dt className="text-[#A3A3A3]">SHA-256 Checksum</dt>
+                  <dd className="mt-1.5 flex items-center justify-between gap-2 rounded-lg border border-[#333333] bg-[#0A0A0A] px-3 py-2 font-mono text-xs text-[#A3A3A3]">
+                    <span className="truncate">{RELEASE_CONFIG.sha256Checksum}</span>
                     {RELEASE_CONFIG.sha256Checksum && (
                       <button
                         type="button"
                         onClick={handleCopyChecksum}
-                        className="inline-flex shrink-0 items-center gap-1 rounded px-2 py-1 text-xs font-sans font-medium text-emerald-700 hover:bg-emerald-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+                        className="inline-flex shrink-0 items-center gap-1 rounded px-2 py-1 text-xs font-sans font-semibold text-white hover:bg-[#1F1F1F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                         aria-label="Copy SHA-256 checksum"
                       >
                         {copiedChecksum ? (
@@ -140,35 +134,35 @@ export function InstallGuideSection({downloadTriggered}: InstallGuideSectionProp
                       type="button"
                       onClick={() => toggleStep(item.step)}
                       aria-pressed={isDone}
-                      className={`w-full rounded-2xl border p-5 text-left transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 sm:p-6 ${
+                      className={`w-full rounded-2xl border p-5 text-left transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:p-6 ${
                         isDone
-                          ? 'border-emerald-300 bg-emerald-50/40'
-                          : 'border-slate-200 bg-white hover:border-slate-300'
+                          ? 'border-white/50 bg-[#141414]'
+                          : 'border-[#222222] bg-black hover:border-[#333333] hover:bg-[#141414]'
                       }`}
                     >
                       <div className="flex items-start gap-4">
                         <span
                           className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-mono text-sm font-semibold tabular-nums transition-colors duration-150 ${
                             isDone
-                              ? 'bg-emerald-700 text-white'
-                              : 'border border-slate-300 bg-slate-50 text-slate-700'
+                              ? 'bg-white text-black'
+                              : 'border border-[#333333] bg-[#141414] text-white'
                           }`}
                         >
                           {isDone ? <Check className="h-4 w-4" aria-hidden="true" /> : item.step}
                         </span>
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center justify-between gap-3">
-                            <h3 className="text-base font-semibold text-slate-900 sm:text-lg">
+                            <h3 className="text-base font-semibold text-white sm:text-lg">
                               {item.title}
                             </h3>
-                            <span className="shrink-0 text-xs font-medium text-slate-500">
+                            <span className="shrink-0 text-xs font-medium text-[#A3A3A3]">
                               {isDone ? 'Completed' : 'Mark step'}
                             </span>
                           </div>
-                          <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+                          <p className="mt-2 text-sm leading-relaxed text-[#A3A3A3] sm:text-base">
                             {item.instruction}
                           </p>
-                          <p className="mt-3 text-xs font-medium text-slate-500">
+                          <p className="mt-3 text-xs font-medium text-[#A3A3A3]">
                             Android tip: {item.androidTip}
                           </p>
                         </div>

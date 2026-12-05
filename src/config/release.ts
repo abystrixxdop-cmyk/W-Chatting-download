@@ -24,39 +24,41 @@ export interface ReleaseConfig {
   minAndroid: string;
   sha256Checksum: string;
   contactEmail: string;
-  officialDomainPlaceholder: string;
   screenshots: ScreenshotSlot[];
 }
 
-const rawApkUrl = (import.meta.env.VITE_APK_DOWNLOAD_URL ?? '').trim();
-const rawApkSize = (import.meta.env.VITE_APK_FILE_SIZE ?? '').trim();
-const rawVersion = (import.meta.env.VITE_APP_VERSION ?? '').trim();
-const rawReleaseDate = (import.meta.env.VITE_RELEASE_DATE ?? '').trim();
-const rawMinAndroid = (import.meta.env.VITE_MIN_ANDROID ?? '').trim();
-const rawSha256 = (import.meta.env.VITE_APK_SHA256 ?? '').trim();
-const rawContactEmail = (import.meta.env.VITE_CONTACT_EMAIL ?? '').trim();
+const DEFAULT_APK_URL =
+  'https://github.com/abystrixxdop-cmyk/W-Chatting-download/releases/download/1.0.0/W.Chatting.apk';
+const DEFAULT_SHA256 =
+  '8d2523970f09dbb26df18a54f25bf5600306017e45847063d742de7e89fe0279';
+
+const rawApkUrl = (import.meta.env.VITE_APK_DOWNLOAD_URL ?? '').trim() || DEFAULT_APK_URL;
+const rawApkSize = (import.meta.env.VITE_APK_FILE_SIZE ?? '').trim() || '68.6 MB';
+const rawVersion = (import.meta.env.VITE_APP_VERSION ?? '').trim() || '1.0.0';
+const rawReleaseDate = (import.meta.env.VITE_RELEASE_DATE ?? '').trim() || 'December 2026';
+const rawMinAndroid = (import.meta.env.VITE_MIN_ANDROID ?? '').trim() || 'Android 8.0+';
+const rawSha256 = (import.meta.env.VITE_APK_SHA256 ?? '').trim() || DEFAULT_SHA256;
+const rawContactEmail =
+  (import.meta.env.VITE_CONTACT_EMAIL ?? '').trim() || 'support@wchatting.example';
 
 export const RELEASE_CONFIG: ReleaseConfig = {
   appName: 'W Chatting',
-  tagline: 'Fast, clear messaging built natively for Android.',
+  tagline: 'Fast, private messaging built natively for Android.',
   packageIdPlaceholder: 'Official Android Package (.apk)',
-  // Configure via VITE_APK_DOWNLOAD_URL in Cloudflare Pages or replace the fallback string below
   apkDownloadUrl: rawApkUrl,
-  apkFileName: `W-Chatting-v${rawVersion || '1.0.0'}.apk`,
-  appVersion: rawVersion || '1.0.0',
-  // Displays automatically when configured (e.g. "28.4 MB")
+  apkFileName: 'W-Chatting.apk',
+  appVersion: rawVersion,
   apkFileSize: rawApkSize,
-  releaseDate: rawReleaseDate || 'Pending official upload',
-  minAndroid: rawMinAndroid || 'Android 8.0+',
+  releaseDate: rawReleaseDate,
+  minAndroid: rawMinAndroid,
   sha256Checksum: rawSha256,
-  contactEmail: rawContactEmail || 'support@wchatting.example',
-  officialDomainPlaceholder: 'this official W Chatting site',
+  contactEmail: rawContactEmail,
   screenshots: [
     {
       id: 'conversations',
       slotNumber: '01',
       title: 'Conversations List',
-      description: 'Placeholder for the main inbox and pinned chat threads screen.',
+      description: 'Placeholder for the main inbox, pinned threads, and instant search screen.',
       recommendedSize: '1080 × 2400 px',
       imageUrl: '',
     },
@@ -71,8 +73,8 @@ export const RELEASE_CONFIG: ReleaseConfig = {
     {
       id: 'media',
       slotNumber: '03',
-      title: 'Media & Voice Notes',
-      description: 'Placeholder for photo previews, voice messages, and file attachments.',
+      title: 'Media & Voice Calling',
+      description: 'Placeholder for media sharing, voice messages, and WebRTC calls.',
       recommendedSize: '1080 × 2400 px',
       imageUrl: '',
     },
@@ -80,7 +82,7 @@ export const RELEASE_CONFIG: ReleaseConfig = {
       id: 'privacy',
       slotNumber: '04',
       title: 'Privacy & App Controls',
-      description: 'Placeholder for account security, notification, and storage preferences.',
+      description: 'Placeholder for biometric lock, passkey, and theme settings.',
       recommendedSize: '1080 × 2400 px',
       imageUrl: '',
     },

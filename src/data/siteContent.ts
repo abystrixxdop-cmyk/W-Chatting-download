@@ -22,33 +22,38 @@ export interface FaqEntry {
 export const APP_FEATURES: AppFeature[] = [
   {
     number: '01',
-    title: 'Native Android Responsiveness',
-    summary: 'Built for smooth scrolling, fast cold starts, and low battery overhead across Android phones and tablets.',
+    title: 'Native Android Performance',
+    summary:
+      'Built natively for Android with Jetpack Compose, delivering crisp monochrome clarity, fast startup, and smooth scrolling.',
     detail: 'Optimized background sync keeps messages timely without draining daily battery life.',
     featured: true,
   },
   {
     number: '02',
     title: 'Direct & Group Conversations',
-    summary: 'Organized one-on-one chats and group threads with clear delivery indicators and instant search.',
-    detail: 'Pin active conversations and mute noisy threads with a single tap.',
+    summary:
+      'Organized one-on-one chats and group threads with clear delivery receipts and instant thread lookup.',
+    detail: 'Pin active conversations and manage notifications with single-tap controls.',
   },
   {
     number: '03',
-    title: 'Media, Voice & File Sharing',
-    summary: 'Send photos, short voice notes, and everyday documents without losing clarity.',
-    detail: 'Adaptive compression keeps uploads reliable on cellular data.',
+    title: 'Voice, Video & Media Sharing',
+    summary:
+      'Share photos, documents, and real-time voice or video calls cleanly across Wi-Fi and mobile data.',
+    detail: 'Built-in WebRTC peer calling and adaptive media handling.',
   },
   {
     number: '04',
-    title: 'Focused Privacy Controls',
-    summary: 'Manage read receipts, active sessions, and notification previews directly inside app settings.',
-    detail: 'Granular controls designed around everyday Android permission standards.',
+    title: 'Biometric & Passkey Security',
+    summary:
+      'Protect access with Android biometric unlock, passkey sign-in support, and focused privacy controls.',
+    detail: 'Granular preferences tailored to modern Android permission standards.',
   },
   {
     number: '05',
     title: 'Direct Official APK Releases',
-    summary: 'Install signed updates directly from the official W Chatting release portal with transparent version numbers.',
+    summary:
+      'Install signed W Chatting releases directly from the official release channel with verifiable SHA-256 integrity.',
     detail: 'No third-party store delays or modified repackages.',
   },
 ];
@@ -56,63 +61,64 @@ export const APP_FEATURES: AppFeature[] = [
 export const INSTALL_STEPS: InstallStep[] = [
   {
     step: 1,
-    title: 'Download the official APK',
+    title: 'Download W-Chatting.apk',
     instruction:
-      'Tap "Download for Android" at the top of this page and wait for the W Chatting .apk package to finish saving to your device.',
-    androidTip: 'Confirm the file finishes completely before tapping Open.',
+      'Tap "Download for Android" above and wait for the official v1.0.0 APK package to finish saving to your phone.',
+    androidTip: 'Wait until the browser download progress reaches 100% before opening.',
   },
   {
     step: 2,
-    title: 'Open the downloaded file',
+    title: 'Open the downloaded APK file',
     instruction:
-      'Tap the "Open" prompt in your browser download bar, or open your Android Files app and look inside the Downloads folder.',
-    androidTip: 'Chrome, Samsung Internet, and Firefox all show completed files in the Downloads menu.',
+      'Tap "Open" on the download notification, or launch your Android Files app and tap the downloaded file inside Downloads.',
+    androidTip: 'Depending on your browser, the file saves as W-Chatting.apk or W.Chatting.apk.',
   },
   {
     step: 3,
     title: 'Allow installation from this source',
     instruction:
-      'If Android displays a security prompt for your browser or file manager, tap Settings and turn on "Allow from this source", then return.',
-    androidTip: 'This standard Android permission only applies to installing apps from that browser.',
+      'If Android shows a security prompt, tap Settings, turn on "Allow from this source" for your browser or Files app, then press Back.',
+    androidTip: 'This standard Android permission only applies to installing apps from that app.',
   },
   {
     step: 4,
-    title: 'Confirm Install and launch',
+    title: 'Tap Install and open W Chatting',
     instruction:
-      'Tap "Install" when Android asks for confirmation. Once finished, tap "Open" to launch W Chatting from your home screen or app drawer.',
-    androidTip: 'You can safely delete the downloaded .apk file afterward to free up storage.',
+      'Tap "Install" to complete setup. Once finished, tap "Open" to launch W Chatting from your app drawer.',
+    androidTip: 'You can delete the installer .apk file afterward to free up 68.6 MB of space.',
   },
 ];
 
 export const FAQ_ITEMS: FaqEntry[] = [
   {
     id: 'why-apk',
-    question: 'Why is W Chatting offered as a direct APK download?',
+    question: 'Why is W Chatting distributed as a direct APK download?',
     answer:
       'Direct APK distribution lets W Chatting deliver signed Android updates immediately without regional store restrictions or staggered rollout delays.',
   },
   {
     id: 'official-safety',
-    question: 'How do I make sure my W Chatting APK is authentic and safe?',
+    question: 'How do I verify my W Chatting APK is official and unmodified?',
     answer:
-      'Always download W Chatting exclusively from this official release page. Never install APK files shared through random file-hosting mirrors, forwarded chat links, or unofficial app directories, and verify the SHA-256 checksum when listed.',
+      'Only download W Chatting from this official website. You can verify the downloaded file matches the published SHA-256 checksum listed in the Release Package Details card.',
   },
   {
     id: 'unknown-sources',
-    question: 'Android blocked the APK with "For your security, your phone is not allowed to install unknown apps". What should I do?',
+    question:
+      'Android blocked installation with "Your phone is not allowed to install unknown apps". What should I do?',
     answer:
-      'This is a built-in Android check for any app installed outside a preinstalled store. Tap "Settings" on the prompt, toggle "Allow from this source" on for your browser, press Back, and tap "Install". You can toggle the permission back off once installation completes.',
+      'Tap "Settings" on the prompt, toggle "Allow from this source" on for your browser, press Back, and tap "Install". You can turn that toggle off again after installation.',
   },
   {
     id: 'android-versions',
     question: 'Which Android devices and OS versions are supported?',
     answer:
-      'W Chatting is designed for Android smartphones and tablets running Android 8.0 (Oreo) or newer. Make sure you have at least 150 MB of free storage space before installing.',
+      'W Chatting v1.0.0 supports Android smartphones and tablets running Android 8.0 or newer. Keep at least 150 MB of free storage available before installing.',
   },
   {
     id: 'updating-app',
-    question: 'Will updating via a newer APK erase my existing app data?',
+    question: 'Will installing a newer official APK erase my existing app data?',
     answer:
-      'No. Installing an official signed W Chatting update over an existing official installation upgrades the app in place while preserving your local settings and signed-in state. Never install unsigned or modified builds over an official version.',
+      'No. Installing a newer signed official W Chatting release over an existing official build upgrades the app in place while keeping your local settings.',
   },
 ];

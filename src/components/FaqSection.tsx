@@ -10,19 +10,21 @@ export function FaqSection() {
   };
 
   return (
-    <section id="faq" className="border-t border-slate-200 bg-slate-50 py-16 sm:py-20">
+    <section id="faq" className="border-t border-[#222222] bg-black py-16 sm:py-20">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <div>
-          <p className="text-sm font-medium text-emerald-700">Frequently Asked Questions</p>
-          <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl text-balance">
+          <p className="text-sm font-medium text-[#A3A3A3] tracking-wide">
+            Frequently Asked Questions
+          </p>
+          <h2 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl text-balance">
             Installing and updating W Chatting
           </h2>
-          <p className="mt-3 text-base leading-relaxed text-slate-600">
+          <p className="mt-3 text-base leading-relaxed text-[#A3A3A3]">
             Common answers about Android APK permissions, release verification, and device support.
           </p>
         </div>
 
-        <div className="mt-10 divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white">
+        <div className="mt-10 divide-y divide-[#222222] rounded-2xl border border-[#222222] bg-[#0A0A0A]">
           {FAQ_ITEMS.map((entry) => {
             const isOpen = openId === entry.id;
             const panelId = `faq-panel-${entry.id}`;
@@ -33,18 +35,21 @@ export function FaqSection() {
                   onClick={() => handleToggle(entry.id)}
                   aria-expanded={isOpen}
                   aria-controls={panelId}
-                  className="flex min-h-[56px] w-full items-center justify-between gap-4 py-4 text-left text-base font-semibold text-slate-900 hover:text-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+                  className="flex min-h-[56px] w-full items-center justify-between gap-4 py-4 text-left text-base font-semibold text-white hover:text-neutral-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   <span>{entry.question}</span>
                   <ChevronDown
-                    className={`h-5 w-5 shrink-0 text-slate-500 transition-transform duration-150 ${
-                      isOpen ? 'rotate-180 text-emerald-700' : ''
+                    className={`h-5 w-5 shrink-0 text-[#A3A3A3] transition-transform duration-150 ${
+                      isOpen ? 'rotate-180 text-white' : ''
                     }`}
                     aria-hidden="true"
                   />
                 </button>
                 {isOpen && (
-                  <div id={panelId} className="pb-5 pr-8 text-sm leading-relaxed text-slate-600 sm:text-base">
+                  <div
+                    id={panelId}
+                    className="pb-5 pr-8 text-sm leading-relaxed text-[#A3A3A3] sm:text-base"
+                  >
                     {entry.answer}
                   </div>
                 )}
