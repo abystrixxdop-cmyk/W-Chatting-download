@@ -9,14 +9,12 @@ import {
 import {BrandMark} from './components/BrandMark';
 import {FaqSection} from './components/FaqSection';
 import {FeaturesSection} from './components/FeaturesSection';
-import {FooterDialogType, InfoModal} from './components/InfoModal';
 import {InstallGuideSection} from './components/InstallGuideSection';
 import {ScreenshotsSection} from './components/ScreenshotsSection';
 import {RELEASE_CONFIG} from './config/release';
 
 export default function App() {
   const [downloadTriggered, setDownloadTriggered] = useState(false);
-  const [activeDialog, setActiveDialog] = useState<FooterDialogType>(null);
 
   const handleDownloadTriggered = () => {
     setDownloadTriggered(true);
@@ -321,26 +319,18 @@ export default function App() {
             </div>
 
             <div className="flex flex-wrap items-center gap-6 text-sm font-medium text-[#A3A3A3]">
+              <a href="#screenshots" className="hover:text-white whitespace-nowrap">
+                Screenshots
+              </a>
+              <a href="#features" className="hover:text-white whitespace-nowrap">
+                Features
+              </a>
               <a href="#install" className="hover:text-white whitespace-nowrap">
                 Install Guide
               </a>
               <a href="#faq" className="hover:text-white whitespace-nowrap">
                 FAQ
               </a>
-              <button
-                type="button"
-                onClick={() => setActiveDialog('privacy')}
-                className="hover:text-white whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-              >
-                Privacy Policy
-              </button>
-              <button
-                type="button"
-                onClick={() => setActiveDialog('contact')}
-                className="hover:text-white whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-              >
-                Contact
-              </button>
             </div>
           </div>
 
@@ -350,8 +340,6 @@ export default function App() {
           </div>
         </div>
       </footer>
-
-      <InfoModal dialog={activeDialog} onClose={() => setActiveDialog(null)} />
     </div>
   );
 }
